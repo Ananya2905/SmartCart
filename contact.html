@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact • SmartCart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">SMARTCART</a>
+    <nav class="nav">
+      <a data-route="index" href="index.html">Home</a>
+      <a data-route="about" href="about.html">About</a>
+      <a data-route="products" href="products.html">Products</a>
+      <a data-route="contact" href="contact.html">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <button id="themeToggle" class="btn subtle" title="Toggle theme">☼</button>
+      <a href="products.html#cart" class="cart-link">
+        <span>Cart</span>
+        (<span id="cartCount">0</span>)
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container page">
+  <h1>We’re here to assist you!</h1>
+
+  <div class="two-col">
+    <form class="card form" onsubmit="event.preventDefault(); alert('Thanks! This demo does not send emails.');">
+      <label>Name <input required type="text" placeholder="Your name"></label>
+      <label>Email <input required type="email" placeholder="you@example.com"></label>
+      <label>Phone <input type="tel" placeholder="+91‑___‑___‑____"></label>
+      <label>Message <textarea rows="5" placeholder="How can we help?"></textarea></label>
+      <label class="checkbox">
+        <input type="checkbox" required> I allow this website to store my submission.
+      </label>
+      <button class="btn primary" type="submit">Submit</button>
+    </form>
+
+    <aside class="card contact-info">
+  <!-- Section heading -->
+  <h3>Get in touch</h3>
+
+  <!-- Intro / friendly message -->
+  <p class="small">
+    We’re always happy to hear from our customers! Whether you have questions about our products, need assistance with your order, or just want to share feedback, our team is here to help.
+  </p>
+
+  <!-- Contact email & location -->
+  <div class="contact-details small">
+    <p>
+      <strong>Email:</strong> <a href="mailto:support@smartcart.com">support@smartcart.com</a><br>
+      <strong>Location:</strong> Bhopal, MP
+    </p>
+  </div>
+
+  <!-- Business hours -->
+  <div class="contact-hours">
+    <h4>Hours</h4>
+    <ul class="small">
+      <li><strong>Mon–Fri:</strong> 9:00 – 18:00</li>
+      <li><strong>Sat:</strong> 10:00 – 16:00</li>
+      <li><strong>Sun:</strong> Closed</li>
+    </ul>
+  </div>
+
+  <!-- Additional info / reassurance -->
+  <div class="note small">
+    <p>
+      We strive to respond to all queries within 24 hours. For urgent issues, please mention "URGENT" in your email subject line. <br>
+      This is a demo site — please do not submit real personal information.
+    </p>
+  </div>
+</aside>
+
+
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <!-- Top row: description -->
+    <div class="footer-top">
+      <p class="small">
+        Experience seamless online shopping with SmartCart — fast, responsive, and beautifully crafted with pastel aesthetics.
+      </p>
+    </div>
+
+    <!-- Bottom row: 4 columns -->
+    <div class="footer-grid">
+      <div>
+        <h4>Get to Know Us</h4>
+        <ul class="link-list">
+          <li><a href="about.html">About SmartCart</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press Releases</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Sell with Us</h4>
+        <ul class="link-list">
+          <li><a href="#">Become a Seller</a></li>
+          <li><a href="#">Affiliate Program</a></li>
+          <li><a href="#">Advertise Products</a></li>
+          <li><a href="#">SmartCart Pay</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Connect with Us</h4>
+        <ul class="link-list">
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Customer Help</h4>
+        <ul class="link-list">
+          <li><a href="#">Your Account</a></li>
+          <li><a href="#">Orders & Returns</a></li>
+          <li><a href="#">Support Center</a></li>
+          <li><a href="#">Download App</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom line -->
+    <div class="footer-bottom small">
+     <p> © 2024 SmartCart — Demo Project | English • India </p> 
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

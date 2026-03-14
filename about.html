@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About • SmartCart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+  <style>
+    /* Flip-card section */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .flip-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      perspective: 1000px;
+      box-shadow: var(--shadow);
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flip-card:hover .flip-inner, .flip-card.active .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      backface-visibility: hidden;
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .flip-front h3, .flip-back h3 { margin: 0; text-align: center; }
+    .flip-front p, .flip-back p { font-size: 0.95rem; color: var(--muted); text-align: center; }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(90deg, #ecf2ff, #eafff7);
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">SMARTCART</a>
+    <nav class="nav">
+      <a data-route="index" href="index.html">Home</a>
+      <a data-route="about" href="about.html" class="active">About</a>
+      <a data-route="products" href="products.html">Products</a>
+      <a data-route="contact" href="contact.html">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <button id="themeToggle" class="btn subtle" title="Toggle theme">☼</button>
+      <a href="products.html#cart" class="cart-link">
+        <span>Cart</span>
+        (<span id="cartCount">0</span>)
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container page">
+  <!-- Image section first -->
+  <div class="card-grid cols-3 mt">
+    <article class="card media">
+      <img alt = "E‑commerce web application" src="Img/about 1.jpg">
+      <div class="media-body">
+        <h3>E‑commerce web application</h3>
+        <p class="small">Streamlined shopping platform.</p>
+      </div>
+    </article>
+    <article class="card media">
+      <img src="Img/about 2.jpg" alt="Fashion items and accessories laid out neatly">
+      <div class="media-body">
+        <h3>Dynamic product listings</h3>
+        <p class="small">Real‑time updates and filters.</p>
+      </div>
+    </article>
+    <article class="card media">
+      <img src="Img/about 3.jpg" alt="Shopping cart icon filled with gift items">
+      <div class="media-body">
+        <h3>Shopping cart functionality</h3>
+        <p class="small">Easy item management with persistence.</p>
+      </div>
+    </article>
+  </div>
+
+  <main class="container page">
+  <section class="about-hero two-col">
+    <div class="hero-text">
+      <p class="eyebrow">E‑commerce Solutions</p>
+      <h1>Transforming online shopping experiences</h1>
+      <p class="lead">At SmartCart, we build cutting-edge e‑commerce web applications that make online shopping smooth and enjoyable. Our platform features dynamic product listings, smart filters, a responsive UI, a fast and persistent shopping cart, and intuitive checkout flows.</p>
+      <p class="lead">Whether you are browsing products, managing your cart, or checking out, every interaction is fast, responsive, and user-friendly. Our LocalStorage-powered persistence keeps the cart safe even when you leave the page, making the shopping experience smooth and reliable.</p>
+    </div>
+   <div class="hero-image">
+  <img src="Img/about 4.jpg" alt="Online shopping illustration">
+</div>
+  </section>
+</main>
+
+
+  <!-- Flip-card features -->
+  <section class="features mt">
+    <h2 class="section-title">Why SmartCart?</h2>
+    <div class="features-grid">
+      <div class="flip-card" onclick="this.classList.toggle('active')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <h3>Curated Selection</h3>
+            <p>Products are carefully chosen for quality, style, and practicality.</p>
+          </div>
+          <div class="flip-back">
+            <h3>Curated Selection</h3>
+            <p>We meticulously evaluate each product for durability, design, and user satisfaction, ensuring only the best items reach your cart.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('active')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <h3>User-Friendly Design</h3>
+            <p>Our interface is smooth, intuitive, and mobile-friendly.</p>
+          </div>
+          <div class="flip-back">
+            <h3>User-Friendly Design</h3>
+            <p>Enjoy seamless navigation with a responsive layout, easy filtering, and a simplified checkout process designed for speed and clarity.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('active')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <h3>Reliable Service</h3>
+            <p>Fast checkout, persistent cart, and responsive support.</p>
+          </div>
+          <div class="flip-back">
+            <h3>Reliable Service</h3>
+            <p>Our robust system ensures your cart is saved, orders process smoothly, and support is available whenever you need assistance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px;">
+    <!-- Left side: Logo + Description -->
+    <div>
+      <div class="logo">SMARTCART</div>
+      <p class="small">Pastel-themed, responsive e‑commerce demo with persistent cart functionality.</p>
+    </div>
+     <div>
+        <h4>Pages</h4>
+        <ul class="link-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <p class="small">Indore, India<br>support@smartcart.dev</p>
+      </div>
+    </div>
+
+  <div class="footer-bottom small" style="text-align: center; margin-top: 16px;">
+    © 2024 SmartCart — Demo Project
+  </div>
+</footer>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products • SmartCart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="cartOverlay" class="cart-overlay" style="display:none;"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">SMARTCART</a>
+      <nav class="nav">
+        <a data-route="index" href="index.html">Home</a>
+        <a data-route="about" href="about.html">About</a>
+        <a data-route="products" class="active" href="products.html">Products</a>
+        <a data-route="contact" href="contact.html">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <button id="themeToggle" title="Toggle theme">☀️</button>
+        <a href="products.html#cart" class="cart-link">
+          <span>Cart</span> (<span id="cartCount">0</span>)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <h1 style="margin-bottom:16px; font-size:2rem;">Shop Products</h1>
+
+    <!-- Filters -->
+    <section class="filters card">
+      <input id="searchInput" type="search" placeholder="Search products…">
+      <select id="categorySelect"><option value="all">All categories</option></select>
+      <input id="minPrice" type="number" min="0" placeholder="Min price">
+      <input id="maxPrice" type="number" min="0" placeholder="Max price">
+      <select id="sortSelect">
+        <option value="default">Sort</option>
+        <option value="price-asc">Price ↑</option>
+        <option value="price-desc">Price ↓</option>
+        <option value="alpha-asc">A → Z</option>
+        <option value="alpha-desc">Z → A</option>
+      </select>
+    </section>
+
+    <!-- Products Grid -->
+    <section id="productsGrid" class="products-grid"></section>
+
+    <!-- Cart Panel -->
+    <aside id="cartPanel" class="cart-panel" aria-hidden="true">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button id="cartClose" class="icon-btn" title="Close">✕</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div>Subtotal: <strong id="cartSubtotal">₹0.00</strong></div>
+        <div>Items: <span id="cartTotalItems">0</span></div>
+        <button id="clearCartBtn" class="btn danger">Clear Cart</button>
+        <button id="checkoutBtn" class="btn secondary">Checkout</button>
+      </div>
+    </aside>
+
+    <button id="cartFab" class="cart-fab" title="Open cart">🛒 <span id="cartFabCount">0</span></button>
+
+    <!-- Product Modal -->
+    <dialog id="productModal" class="modal">
+      <article class="modal-card">
+        <button class="icon-btn modal-close" onclick="document.getElementById('productModal').close()">✕</button>
+        <img id="modalImg" alt="">
+        <div class="modal-body">
+          <h3 id="modalTitle"></h3>
+          <p class="small" id="modalCategory"></p>
+          <p id="modalPrice" style="font-weight:700; font-size:1.1rem;"></p>
+          <p id="modalDesc" class="small"></p>
+          <div class="qty-row" style="margin-top:12px;">
+            <label>Qty <input id="modalQty" type="number" min="1" value="1"></label>
+            <button id="modalAddBtn" class="btn primary">Add to cart</button>
+          </div>
+        </div>
+      </article>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo">SMARTCART</div>
+        <p class="small">Pastel-themed, responsive e-commerce demo with persistent cart functionality.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="link-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <p class="small">Indore, India<br>support@smartcart.dev</p>
+      </div>
+    </div>
+    <div class="footer-bottom small" style="text-align: center; margin-top: 16px;">
+      © 2024 SmartCart — Demo Project
+    </div>
+  </footer>
+
+  <!-- Product Data (keep your existing file) -->
+  <script src="products-data.js"></script>
+  <script src="products-page.js"></script>
+
+  <!-- Single combined script: REPLACE any other app/products-page script tags with this one -->
+  <script src="app.js"></script>
+</body>
+</html> 
